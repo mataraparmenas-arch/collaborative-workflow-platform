@@ -1,0 +1,140 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-app text-ink antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    @apply select-none;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #ddd6fe;
+    color: #2e1065;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-line/80 bg-white shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+
+  .menu-item {
+    @apply flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-ink-soft transition hover:bg-panel hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent;
+  }
+
+  .ghost-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2 text-[13px] font-semibold text-ink-soft shadow-pill transition hover:border-ink-faint/40 hover:text-ink active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line disabled:hover:text-ink-soft;
+  }
+
+  .primary-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-3.5 py-2 text-[13px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(79,70,229,0.9)] transition hover:bg-accent-deep active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-ink-faint disabled:shadow-none;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-soft transition hover:bg-panel hover:text-ink disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-[13px] text-ink shadow-pill outline-none transition placeholder:text-ink-faint focus:border-accent/60 focus:ring-4 focus:ring-accent/10;
+  }
+
+  .label-caps {
+    @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .canvas-dots {
+    background-color: #f6f6f8;
+    background-image: radial-gradient(#dcdce4 0.85px, transparent 0.85px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+  }
+
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d7d7e0 transparent;
+  }
+  .thin-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .thin-scroll::-webkit-scrollbar-thumb {
+    background: #dcdce4;
+    border-radius: 9999px;
+  }
+  .thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+/* Cursor layer */
+.presence-cursor {
+  transition:
+    transform 2.6s cubic-bezier(0.45, 0.05, 0.35, 1),
+    opacity 0.4s ease;
+  will-change: transform;
+}
+
+/* Subtle stacked-version backdrop cards */
+.stack-card {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px -30px rgba(22, 22, 48, 0.35);
+}
+
+input[type='range'] {
+  accent-color: #4f46e5;
+}
