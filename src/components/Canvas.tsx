@@ -723,7 +723,7 @@ export function Canvas({ workflowId }: CanvasProps) {
       </div>
 
       {/* Top overlay: activity / presence indicators */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between p-4">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between p-3.5">
         <div className="pointer-events-auto flex items-center gap-2">
           {history && (
             <div className="flex items-center gap-2 rounded-xl border border-amber-200/70 bg-amber-50/95 px-3 py-1.5 text-[12px] font-medium text-amber-700 shadow-pill backdrop-blur animate-popIn">
